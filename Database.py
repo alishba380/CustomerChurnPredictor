@@ -12,7 +12,7 @@ class Database:
     def CreateDatabase(self):
         self.connect= sqlite3.connect("CustomersChurn.db")
         self.df.to_sql("Customers", self.connect, if_exists="replace", index=False)
-        print(f"Uploaded {len(self.df)} rows to database!")
+        
         
     def query(self):
         query= "select TotalCharges from Customers where Churn=1; "
